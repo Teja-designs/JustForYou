@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A Special Invitation</title>
+<meta name="claude:search" content="A romantic birthday date invitation card with a Yes and No button. It asks someone to go on a date on 14th December, with soft pink styling and floating hearts. Similar to an online greeting card or e-invite.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff0f3;--card:#ffffff;--text:#4a1d2b;--muted:#9a5b6e;--accent:#e63e6d;--accent2:#ff8fab;--line:#ffd0db;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1118;--card:#3a1a24;--text:#ffe3ea;--muted:#e4a3b5;--accent:#ff6b94;--accent2:#c9406a;--line:#5a2a39;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a1118;--card:#3a1a24;--text:#ffe3ea;--muted:#e4a3b5;--accent:#ff6b94;--accent2:#c9406a;--line:#5a2a39;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;display:flex;justify-content:center;align-items:center;padding:20px;overflow-x:hidden}
+.card{position:relative;max-width:420px;width:100%;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:28px 24px;text-align:center;box-shadow:0 10px 30px rgba(230,62,109,.18)}
+.top{color:var(--accent);font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}
+h1{font-size:28px;margin:0 0 4px;color:var(--accent)}
+.hey{margin:0 0 16px;color:var(--muted);font-style:italic}
+p{line-height:1.55;margin:0 0 14px}
+.details{background:var(--bg);border-radius:16px;padding:14px;margin:18px 0;text-align:left;font-size:15px}
+.details div{margin:6px 0}
+.details b{color:var(--accent)}
+.q{font-size:20px;font-weight:bold;margin:18px 0 14px}
+.btns{display:flex;gap:12px;justify-content:center;min-height:52px;position:relative}
+button{font:inherit;font-size:17px;border:0;border-radius:999px;padding:12px 28px;cursor:pointer}
+#yes{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 4px 12px rgba(230,62,109,.35)}
+#no{background:var(--line);color:var(--text);transition:transform .2s}
+#bar{display:none;margin-top:10px;gap:8px;align-items:center}
+#bar input{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--text)}
+#bar button{padding:12px 18px;background:var(--accent);color:#fff;font-size:16px}
+#sent{display:none;color:var(--muted);font-size:14px;margin:8px 0 0}
+.sign{margin-top:18px;color:var(--muted);font-size:14px;font-style:italic}
+#reply{display:none;font-size:18px;color:var(--accent);font-weight:bold;margin-top:6px}
+.card{animation:pop .8s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+#count{display:inline-block;background:var(--bg);color:var(--accent);border:1px dashed var(--accent2);border-radius:999px;padding:6px 14px;font-size:14px;margin:0 0 10px}
+#yes{animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.07)}}
+.bg{position:fixed;top:-30px;pointer-events:none;opacity:.35;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(40deg)}}
+@media (prefers-reduced-motion:reduce){.card,#yes,.bg{animation:none}}
+.heart{position:fixed;bottom:-30px;pointer-events:none;animation:up 5s linear forwards;z-index:5}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.heart{animation-duration:.01s}}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <p class="top">💕 A special invitation just for you 💕</p>
+  <p class="hey">Hey Loose! ❤️</p>
+  <p>Some days are ordinary, but some moments become beautiful memories because of the right person.</p>
+  <p>I have a little wish… to spend a special day with you.</p>
+  <div class="details">
+    <div><b>🌹 Date:</b> 14th December</div>
+    <div><b>❤️ Occasion:</b> A Special Day Together</div>
+    <div><b>✨ Plan:</b> Beautiful moments, lovely conversations, smiles and unforgettable memories.</div>
+  </div>
+  <p>I don’t need a perfect day. I just want a little time with you to make an ordinary day extraordinary.</p>
+  <p id="count" style="display:none"></p>
+  <p class="q">Will you go on a date with me on 14th December? 🥰</p>
+  <div class="btns" id="btns">
+    <button id="yes">Yes! 💖</button>
+    <button id="no">No</button>
+  </div>
+  <p id="reply">Yay, Loose! It’s a date! 🎉❤️ See you on the 14th!</p>
+  <div id="bar"><input id="msg" type="text" value="Yes, I’d love to! ❤️" aria-label="Your reply"><button id="send">Send</button></div>
+  <p id="sent"></p>
+  <p class="sign">With lots of care and a special wish,<br>Someone who wants to make you smile. ❤️</p>
+</div>
+<script>
+const yes=document.getElementById('yes'),no=document.getElementById('no'),reply=document.getElementById('reply'),btns=document.getElementById('btns');
+function hearts(n){for(let i=0;i<n;i++){const h=document.createElement('div');h.className='heart';h.textContent=['❤️','💖','💕','🌹','✨'][i%5];h.style.left=Math.random()*95+'vw';h.style.fontSize=(18+Math.random()*22)+'px';h.style.animationDelay=(Math.random()*1.5)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),7000);}}
+const PHONE=''; // sender's WhatsApp number with country code, digits only
+yes.addEventListener('click',()=>{reply.textContent='Yay, Loose! It’s a date! 🎉❤️ See you on the 14th!';reply.style.display='block';btns.style.display='none';document.getElementById('bar').style.display='flex';hearts(40);});
+const sent=document.getElementById('sent');
+document.getElementById('send').addEventListener('click',async()=>{
+  const text=document.getElementById('msg').value.trim()||'Yes! ❤️';
+  sent.style.display='block';
+  if(PHONE){sent.textContent='Opening your message to send…';location.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(text);}
+  else{sent.textContent='Please send this reply to them directly ❤️';}
+});
+const lines=['Think again! 💕','Please? 🌹','Last chance! 😜','Just say yes! ❤️'];let tries=0,sc=1;
+let last=0;
+function showNo(){no.style.display='none';btns.style.display='flex';yes.textContent='Actually… Yes! 💖';reply.textContent='That’s okay, Loose 💛 Thank you for being honest. I’m just glad I got to ask.';reply.style.display='block';}
+function dodge(e){if(tries>=5){if(e&&e.type==='click')showNo();return;}if(e)e.preventDefault();const t=Date.now();if(t-last<350)return;last=t;
+  no.textContent=lines[tries%lines.length];tries++;if(tries>=5)no.textContent='Sorry, no 🙏';sc=Math.min(sc+0.1,1.6);yes.style.animation='none';yes.style.transform='scale('+sc+')';
+  no.style.position='fixed';no.style.zIndex='20';no.style.transition='left .25s ease,top .25s ease';
+  const w=no.offsetWidth,h=no.offsetHeight,m=12,yr=yes.getBoundingClientRect();let x,y,n=0;
+  do{x=m+Math.random()*Math.max(1,innerWidth-w-2*m);y=m+Math.random()*Math.max(1,innerHeight-h-2*m);n++;}
+  while(n<40&&x<yr.right+12&&x+w>yr.left-12&&y<yr.bottom+12&&y+h>yr.top-12);
+  no.style.left=x+'px';no.style.top=y+'px';}
+for(let i=0;i<14;i++){const b=document.createElement('div');b.className='bg';b.textContent=['❤️','💕','🌹'][i%3];b.style.left=(Math.random()*96)+'vw';b.style.fontSize=(14+Math.random()*16)+'px';b.style.animationDuration=(9+Math.random()*10)+'s';b.style.animationDelay=(-Math.random()*15)+'s';document.body.appendChild(b);}
+(function(){const c=document.getElementById('count');const days=Math.ceil((new Date(2026,11,14)-new Date(new Date().setHours(0,0,0,0)))/864e5);if(days>1){c.textContent='⏳ '+days+' days to go';c.style.display='inline-block';}else if(days===1){c.textContent='⏳ Tomorrow!';c.style.display='inline-block';}else if(days===0){c.textContent='🎉 It’s today!';c.style.display='inline-block';}})();
+no.addEventListener('click',showNo);
+</script>
+</body>
+</html>
